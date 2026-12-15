@@ -1,5 +1,4 @@
 import CerejeiraAscii from "./CerejeiraAscii.jsx";
-import FlorAscii from "./FlorAscii.jsx";
 import GirassolAscii from "./GirassolAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
 import RosaAscii from "./RosaAscii.jsx";
@@ -7,15 +6,8 @@ import VioletaAscii from "./VioletaAscii.jsx";
 
 // Catálogo. Para adicionar uma arte: crie o componente nesta pasta
 // e inclua um item aqui. O quadro entra sozinho no carrossel.
-//   id: endereço da arte (#flor) | moldura: cor do quadro
+//   id: endereço da arte (#rosa) | moldura: cor do quadro
 export const artes = [
-  {
-    id: "flor",
-    titulo: "Flor",
-    descricao: "Pétalas cor-de-rosa que se abrem em camadas em volta de um miolo amarelo.",
-    moldura: "#e0187a",
-    Arte: FlorAscii,
-  },
   {
     id: "rosa",
     titulo: "Rosa",
