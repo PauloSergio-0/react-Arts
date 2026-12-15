@@ -77,28 +77,56 @@ header p, .quadro p { color: var(--suave); }
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 12px 16px 16px;
+  padding: 0;
   border: 0;
   background: #000;
   color: inherit;
-  overflow-y: auto;
+  overflow: hidden;
 }
-.visualizador[open] { display: flex; flex-direction: column; gap: 12px; animation: surgir 0.3s ease-out; }
+.visualizador[open] { animation: surgir 0.3s ease-out; }
 @keyframes surgir { from { opacity: 0; transform: scale(0.97); } }
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  background: #000;
+  outline: none;
+}
+/* modo foco: só a arte na tela */
+.foco { padding: 0; }
+.foco .topo, .foco .lupa, .foco .controles { display: none; }
+.aviso {
+  position: fixed;
+  inset: auto 0 max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.aviso > * { padding: 10px 18px; border: 1px solid #5a5356; border-radius: 6px; background: #141213; pointer-events: auto; animation: avisar 0.2s ease-out; }
+.aviso p { font-size: 14px; pointer-events: none; }
+@keyframes avisar { from { opacity: 0; transform: translateY(8px); } }
+kbd { font: inherit; font-size: 13px; padding: 1px 7px; border: 1px solid currentColor; border-radius: 4px; }
+button kbd { margin-left: 6px; opacity: 0.7; }
+@media (hover: none) { button kbd { display: none; } }
 .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .topo h2 { font-size: 20px; }
-/* a arte ocupa o que sobrar da altura, sem perder a proporção */
+/* a arte ocupa o que sobrar da tela, sem perder a proporção */
 .palco {
-  flex: none;
-  width: min(100%, (100dvh - 222px) / 1.172);
-  aspect-ratio: 0.8535;
-  margin: auto;
+  container-type: size;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
   overflow: hidden;
   cursor: pointer;
   touch-action: pan-x pan-y; /* a pinça é nossa, não da página */
   user-select: none;
   -webkit-user-select: none;
 }
+.ampliavel { flex: none; width: calc(var(--zoom) * min(100cqw, 100cqh / 1.172)); margin: auto; }
 .palco.ampliado { overflow: auto; overscroll-behavior: contain; scrollbar-width: none; cursor: grab; }
 .palco.ampliado:active { cursor: grabbing; }
 .palco::-webkit-scrollbar { display: none; }
@@ -128,10 +156,9 @@ input { width: 200px; }
 
 @media (max-width: 639px) {
   .seta { width: 44px; height: 44px; }
-  .palco { width: min(100%, (100dvh - 342px) / 1.172); }
   .lupa { display: grid; grid-template-columns: 1fr 1fr; }
   .controles { display: grid; grid-template-columns: 1fr 1fr; }
-  .principal, input { grid-column: 1 / -1; width: 100%; }
+  input { grid-column: 1 / -1; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

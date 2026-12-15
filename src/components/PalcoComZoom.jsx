@@ -10,35 +10,54 @@ const limitar = (z) => Math.min(ZOOM_MAXIMO, Math.max(1, z));
 export default function PalcoComZoom({ children, aoTocar, extras }) {
   const janela = useRef(null);
   const [zoom, setZoom] = useState(1);
-  const desenhado = useRef(1); // zoom que está na tela agora
+  const arte = useRef(null);
+  const centro = useRef(null);
   const alvo = useRef(1); // zoom pedido
   const ancora = useRef(null); // ponto da arte que deve ficar parado
   const arrasto = useRef(null);
   const arrastou = useRef(false);
 
+  // Que fração da arte está sob o ponto (x, y) da tela
+  const fracao = (x, y) => {
+    const r = arte.current.getBoundingClientRect();
+    return { fx: (x - r.left) / r.width, fy: (y - r.top) / r.height };
+  };
+  // Rola a janela até essa fração ficar sob o ponto
+  const alinhar = ({ x, y, fx, fy }) => {
+    const r = arte.current.getBoundingClientRect();
+    janela.current.scrollLeft += r.left + fx * r.width - x;
+    janela.current.scrollTop += r.top + fy * r.height - y;
+  };
+  const meio = () => {
+    const r = janela.current.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  };
+  const guardarCentro = () => {
+    const m = meio();
+    centro.current = fracao(m.x, m.y);
+  };
+
   // Muda o zoom mantendo parado o ponto (x, y) da tela; sem ponto, o centro
   const mudarZoom = (novo, x, y) => {
-    const el = janela.current;
-    const r = el.getBoundingClientRect();
-    const px = x === undefined ? r.width / 2 : x - r.left;
-    const py = y === undefined ? r.height / 2 : y - r.top;
-    ancora.current = {
-      px,
-      py,
-      fx: (el.scrollLeft + px) / desenhado.current,
-      fy: (el.scrollTop + py) / desenhado.current,
-    };
+    const p = x === undefined ? meio() : { x, y };
+    ancora.current = { ...p, ...fracao(p.x, p.y) };
     alvo.current = limitar(novo);
     setZoom(alvo.current);
   };
 
   useLayoutEffect(() => {
-    desenhado.current = zoom;
-    const a = ancora.current;
-    if (!a) return;
-    janela.current.scrollLeft = a.fx * zoom - a.px;
-    janela.current.scrollTop = a.fy * zoom - a.py;
+    if (ancora.current) alinhar(ancora.current);
+    guardarCentro();
   }, [zoom]);
+
+  // Se a janela muda de tamanho (modo foco, girar o celular), mantém o centro
+  useEffect(() => {
+    const ro = new ResizeObserver(() => {
+      if (centro.current) alinhar({ ...meio(), ...centro.current });
+    });
+    ro.observe(janela.current);
+    return () => ro.disconnect();
+  }, []);
 
   // Roda e pinça precisam impedir o zoom da página, e o React não permite
   // isso nos eventos dele: por isso são ligados direto no elemento.
@@ -96,6 +115,7 @@ export default function PalcoComZoom({ children, aoTocar, extras }) {
     <>
       <div
         ref={janela}
+        onScroll={guardarCentro}
         className={ampliado ? "palco ampliado" : "palco"}
         tabIndex={ampliado ? 0 : undefined}
         aria-label={ampliado ? "Arte ampliada. Use as setas para passear." : undefined}
@@ -120,7 +140,9 @@ export default function PalcoComZoom({ children, aoTocar, extras }) {
         // ampliado, o toque não fecha a flor: evita fechar sem querer
         onClick={() => !ampliado && !arrastou.current && aoTocar()}
       >
-        <div style={{ width: `${zoom * 100}%` }}>{children}</div>
+        <div ref={arte} className="ampliavel" style={{ "--zoom": zoom }}>
+          {children}
+        </div>
       </div>
 
       <div className="lupa">
