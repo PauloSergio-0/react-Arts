@@ -31,7 +31,7 @@ export const artes = [
   {
     id: "violeta",
     titulo: "Violeta",
-    descricao: "Um vasinho de barro com folhas aveludadas e dez flores roxas de miolo amarelo.",
+    descricao: "Uma flor roxa de pétalas raiadas e miolo amarelo, com folhas em forma de coração.",
     moldura: "#7a1fff",
     Arte: VioletaAscii,
   },
