@@ -1,6 +1,7 @@
 import CerejeiraAscii from "./CerejeiraAscii.jsx";
 import GirassolAscii from "./GirassolAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
+import LotusAscii from "./LotusAscii.jsx";
 import RosaAscii from "./RosaAscii.jsx";
 import VioletaAscii from "./VioletaAscii.jsx";
 
@@ -42,5 +43,12 @@ export const artes = [
     descricao: "Cinco pétalas rosadas de ponta recortada, abertas sobre um galho.",
     moldura: "#d9487d",
     Arte: CerejeiraAscii,
+  },
+  {
+    id: "lotus",
+    titulo: "Flor de lótus",
+    descricao: "Pétalas rosadas em taça que se abrem sobre a água, entre folhas redondas.",
+    moldura: "#0e857d",
+    Arte: LotusAscii,
   },
 ];

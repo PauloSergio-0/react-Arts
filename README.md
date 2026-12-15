@@ -9,6 +9,7 @@ Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel i
 | Violeta | Uma flor roxa em ASCII 3D, de pétalas raiadas e folhas em forma de coração |
 | Girassol | Girassol em ASCII 3D, com o miolo de sementes em espiral |
 | Flor de cerejeira | Uma sakura em ASCII 3D, com estames longos, sobre um galho |
+| Flor de lótus | Uma lótus em ASCII 3D, flutuando na água entre folhas redondas |
 
 ## Como rodar
 
