@@ -11,6 +11,7 @@ Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel i
 | Flor de cerejeira | Uma sakura em ASCII 3D, com estames longos, sobre um galho |
 | Flor de lótus | Uma lótus em ASCII 3D, flutuando na água entre folhas redondas |
 | Dália | Uma dália laranja em ASCII 3D, com 54 pétalas enroladas em anéis |
+| Amarílis | Um *Hippeastrum* em ASCII 3D, vermelho com estrela branca, com bulbo e folhas em fita |
 
 ## Como rodar
 

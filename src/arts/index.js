@@ -1,3 +1,4 @@
+import AmarilisAscii from "./AmarilisAscii.jsx";
 import CerejeiraAscii from "./CerejeiraAscii.jsx";
 import DaliaAscii from "./DaliaAscii.jsx";
 import GirassolAscii from "./GirassolAscii.jsx";
@@ -58,5 +59,12 @@ export const artes = [
     descricao: "Um pompom laranja de pétalas enroladas, em anéis do centro à borda.",
     moldura: "#d14a0a",
     Arte: DaliaAscii,
+  },
+  {
+    id: "amarilis",
+    titulo: "Amarílis",
+    descricao: "Uma trombeta vermelha com estrela branca, nascida de um bulbo.",
+    moldura: "#27803a",
+    Arte: AmarilisAscii,
   },
 ];
