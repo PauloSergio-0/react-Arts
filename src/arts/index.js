@@ -1,0 +1,22 @@
+import FlorAscii from "./FlorAscii.jsx";
+import RosaAscii from "./RosaAscii.jsx";
+
+// Catálogo. Para adicionar uma arte: crie o componente nesta pasta
+// e inclua um item aqui. O quadro aparece sozinho na galeria.
+//   id: endereço da arte (#flor) | moldura: cor do quadro
+export const artes = [
+  {
+    id: "flor",
+    titulo: "Flor",
+    descricao: "Pétalas cor-de-rosa que se abrem em camadas em volta de um miolo amarelo.",
+    moldura: "#e0187a",
+    Arte: FlorAscii,
+  },
+  {
+    id: "rosa",
+    titulo: "Rosa",
+    descricao: "Um botão vermelho que desabrocha em espiral, com espinhos no caule.",
+    moldura: "#c4001a",
+    Arte: RosaAscii,
+  },
+];

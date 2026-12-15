@@ -1,0 +1,28 @@
+# React Arts
+
+Catálogo de artes animadas feitas em React. Cada arte aparece em um quadro; ao clicar, ela abre em tela cheia.
+
+| Arte | O que é |
+| --- | --- |
+| Flor | Flor cor-de-rosa em ASCII 3D que se abre em camadas |
+| Rosa | Rosa vermelha em ASCII 3D que desabrocha em espiral |
+
+## Como rodar
+
+Requer Node.js 20.19+ ou 22.12+.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` gera o site pronto para publicar na pasta `dist`.
+
+## Como adicionar uma arte
+
+1. Crie o componente em `src/arts/`. Ele recebe `aberta`, `parada` (miniatura sem movimento) e `caracteres`.
+2. Inclua um item em `src/arts/index.js` com `id`, `titulo`, `descricao`, `moldura` e `Arte`.
+
+O quadro aparece sozinho na galeria, e a arte ganha um link próprio, como `/#rosa`.
+
+Para uma nova arte em ASCII, escreva uma função `desenhar` e use `src/components/TelaAscii.jsx`, que cuida da animação.
