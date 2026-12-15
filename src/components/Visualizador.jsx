@@ -37,7 +37,7 @@ export default function Visualizador({ arte, aoFechar }) {
     >
       <div className="topo">
         <h2>{titulo}</h2>
-        <button onClick={aoFechar}>Voltar à galeria</button>
+        <button onClick={aoFechar}>Voltar</button>
       </div>
       <div className="palco" onClick={() => setAberta(!aberta)}>
         <Arte aberta={aberta} caracteres={caracteres} />

@@ -1,4 +1,5 @@
 import FlorAscii from "./FlorAscii.jsx";
+import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
 import RosaAscii from "./RosaAscii.jsx";
 
 // Catálogo. Para adicionar uma arte: crie o componente nesta pasta
@@ -18,5 +19,12 @@ export const artes = [
     descricao: "Um botão vermelho que desabrocha em espiral, com espinhos no caule.",
     moldura: "#c4001a",
     Arte: RosaAscii,
+  },
+  {
+    id: "lirio-aranha",
+    titulo: "Lírio-aranha-vermelho",
+    descricao: "Seis flores num caule sem folhas, com pétalas crespas e estames longos.",
+    moldura: "#e8431f",
+    Arte: LirioAranhaAscii,
   },
 ];

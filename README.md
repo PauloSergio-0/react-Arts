@@ -6,6 +6,7 @@ Catálogo de artes animadas feitas em React. Cada arte aparece em um quadro; ao 
 | --- | --- |
 | Flor | Flor cor-de-rosa em ASCII 3D que se abre em camadas |
 | Rosa | Rosa vermelha em ASCII 3D que desabrocha em espiral |
+| Lírio-aranha-vermelho | *Lycoris radiata* em ASCII 3D, com pétalas crespas e estames longos |
 
 ## Como rodar
 
@@ -25,4 +26,4 @@ npm run dev
 
 O quadro aparece sozinho na galeria, e a arte ganha um link próprio, como `/#rosa`.
 
-Para uma nova arte em ASCII, escreva uma função `desenhar` e use `src/components/TelaAscii.jsx`, que cuida da animação.
+Para uma nova arte em ASCII, escreva uma função `desenhar` e use `src/components/TelaAscii.jsx`, que cuida da animação. O `src/arts/motor3d.js` já traz luz, sombra e profundidade prontas: veja `LirioAranhaAscii.jsx` como exemplo.
