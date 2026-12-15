@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const DURACAO_AVISO = 2200; // ms
 
 // Modo foco: esconde a interface e põe a arte em tela cheia.
-//   F liga e desliga | Esc desliga | outra tecla mostra o atalho por um instante
+//   F liga | duplo clique desliga | qualquer tecla mostra como sair por um instante
+//   Esc também desliga: é a saída que o navegador garante na tela cheia
 // Onde a tela cheia não existe (iPhone) ou é negada, a arte ocupa a janela toda.
 export default function useModoFoco(conteudo) {
   const [foco, setFoco] = useState(false);
@@ -44,16 +45,14 @@ export default function useModoFoco(conteudo) {
       const emFoco = focoAtual.current;
       if (!emFoco && e.target.matches?.("input")) return; // digitando símbolos
       const combinada = e.ctrlKey || e.metaKey || e.altKey;
-      if (e.key.toLowerCase() === "f" && !combinada) {
-        e.preventDefault();
-        if (e.repeat) return;
-        if (emFoco) sair();
-        else entrar("tecla");
-      } else if (emFoco && e.key === "Escape") {
+      if (emFoco && e.key === "Escape") {
         e.preventDefault(); // sai só do foco, sem fechar a arte
         sair();
       } else if (emFoco) {
-        avisar("tecla");
+        if (!e.repeat) avisar("tecla");
+      } else if (e.key.toLowerCase() === "f" && !combinada) {
+        e.preventDefault();
+        if (!e.repeat) entrar("tecla");
       }
     };
     // o navegador também pode encerrar a tela cheia por conta própria
@@ -73,5 +72,5 @@ export default function useModoFoco(conteudo) {
   // o Esc que encerrou o foco não deve fechar a arte logo em seguida
   const escEraDoFoco = () => focoAtual.current || Date.now() - saiuEm.current < 400;
 
-  return { foco, aviso, avisar, entrar, sair, escEraDoFoco };
+  return { foco, aviso, entrar, sair, escEraDoFoco };
 }

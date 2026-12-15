@@ -1,6 +1,6 @@
 # React Arts
 
-Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel infinito; ao clicar em um, a arte abre em tela cheia. Lá dá para ampliar até 10 vezes e ver os símbolos de perto (pinça, roda do mouse ou botões) e congelar o movimento. A tecla `F` liga o modo foco: tela cheia, só com a arte.
+Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel infinito; ao clicar em um, a arte abre em tela cheia. Lá dá para ampliar até 10 vezes e ver os símbolos de perto (pinça, roda do mouse ou botões) e congelar o movimento. A tecla `F` liga o modo foco: tela cheia, só com a arte. Nele, um clique abre ou fecha a flor e dois cliques saem.
 
 | Arte | O que é |
 | --- | --- |

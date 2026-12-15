@@ -13,7 +13,7 @@ export default function Visualizador({ arte, aoFechar }) {
   const { titulo, moldura, Arte } = arte;
   const janela = useRef(null);
   const conteudo = useRef(null); // <dialog> não pode ir para tela cheia; esta div pode
-  const { foco, aviso, avisar, entrar, sair, escEraDoFoco } = useModoFoco(conteudo);
+  const { foco, aviso, entrar, sair, escEraDoFoco } = useModoFoco(conteudo);
   const [aberta, setAberta] = useState(true);
   const [congelada, setCongelada] = useState(false); // para ver os símbolos parados
   const [caracteres, setCaracteres] = useState(ESTILOS[0][1]);
@@ -49,14 +49,14 @@ export default function Visualizador({ arte, aoFechar }) {
         ref={conteudo}
         className={foco ? "conteudo foco" : "conteudo"}
         tabIndex={-1}
-        onPointerDown={(e) => foco && avisar(e.pointerType === "mouse" ? "tecla" : "toque")}
       >
         <div className="topo">
           <h2>{titulo}</h2>
           <button onClick={aoFechar}>Voltar</button>
         </div>
         <PalcoComZoom
-          aoTocar={() => !foco && alternar()} // no foco, o toque só mostra como sair
+          aoTocar={alternar}
+          aoTocarDuasVezes={foco ? sair : undefined}
           extras={
             <button aria-pressed={congelada} onClick={() => setCongelada(!congelada)}>
               {congelada ? "Descongelar" : "Congelar"}
@@ -93,12 +93,7 @@ export default function Visualizador({ arte, aoFechar }) {
           />
         </div>
         <div className="aviso" role="status">
-          {aviso === "tecla" && (
-            <p>
-              <kbd>F</kbd> ou <kbd>Esc</kbd> para sair do modo foco
-            </p>
-          )}
-          {aviso === "toque" && <button onClick={sair}>Sair do modo foco</button>}
+          {aviso && <p>{aviso === "toque" ? "Toque" : "Clique"} duas vezes para sair do modo foco</p>}
         </div>
       </div>
     </dialog>

@@ -105,8 +105,8 @@ header p, .quadro p { color: var(--suave); }
   justify-content: center;
   pointer-events: none;
 }
-.aviso > * { padding: 10px 18px; border: 1px solid #5a5356; border-radius: 6px; background: #141213; pointer-events: auto; animation: avisar 0.2s ease-out; }
-.aviso p { font-size: 14px; pointer-events: none; }
+.aviso > * { padding: 10px 18px; border: 1px solid #5a5356; border-radius: 6px; background: #141213; animation: avisar 0.2s ease-out; }
+.aviso p { font-size: 14px; }
 @keyframes avisar { from { opacity: 0; transform: translateY(8px); } }
 kbd { font: inherit; font-size: 13px; padding: 1px 7px; border: 1px solid currentColor; border-radius: 4px; }
 button kbd { margin-left: 6px; opacity: 0.7; }

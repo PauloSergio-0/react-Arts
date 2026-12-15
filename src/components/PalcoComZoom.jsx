@@ -2,12 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const ZOOM_MAXIMO = 10;
 const PASSO = 1.6;
+const ESPERA_DUPLO = 300; // ms para saber se vem um segundo clique
 const limitar = (z) => Math.min(ZOOM_MAXIMO, Math.max(1, z));
 
 // Janela de zoom da arte. Em vez de esticar uma imagem, aumenta a largura do
 // desenho: a letra cresce junto e continua nítida. Passear é rolar a janela.
 //   pinça ou roda do mouse: zoom | arrastar: passear | teclas + - 0
-export default function PalcoComZoom({ children, aoTocar, extras }) {
+export default function PalcoComZoom({ children, aoTocar, aoTocarDuasVezes, extras }) {
   const janela = useRef(null);
   const [zoom, setZoom] = useState(1);
   const arte = useRef(null);
@@ -16,6 +17,7 @@ export default function PalcoComZoom({ children, aoTocar, extras }) {
   const ancora = useRef(null); // ponto da arte que deve ficar parado
   const arrasto = useRef(null);
   const arrastou = useRef(false);
+  const espera = useRef(0); // primeiro clique aguardando o segundo
 
   // Que fração da arte está sob o ponto (x, y) da tela
   const fracao = (x, y) => {
@@ -111,6 +113,35 @@ export default function PalcoComZoom({ children, aoTocar, extras }) {
 
   const ampliado = zoom > 1.01;
 
+  // Ao entrar ou sair do modo foco, esquece um clique que ficou esperando
+  const temDuplo = Boolean(aoTocarDuasVezes);
+  useEffect(
+    () => () => {
+      clearTimeout(espera.current);
+      espera.current = 0;
+    },
+    [temDuplo]
+  );
+
+  const clicar = () => {
+    if (arrastou.current) return;
+    if (!aoTocarDuasVezes) {
+      // ampliado, o toque não fecha a flor: evita fechar sem querer
+      if (!ampliado) aoTocar();
+      return;
+    }
+    if (espera.current) {
+      clearTimeout(espera.current);
+      espera.current = 0;
+      aoTocarDuasVezes();
+      return;
+    }
+    espera.current = setTimeout(() => {
+      espera.current = 0;
+      aoTocar();
+    }, ESPERA_DUPLO);
+  };
+
   return (
     <>
       <div
@@ -137,8 +168,9 @@ export default function PalcoComZoom({ children, aoTocar, extras }) {
         }}
         onPointerUp={() => (arrasto.current = null)}
         onPointerCancel={() => (arrasto.current = null)}
-        // ampliado, o toque não fecha a flor: evita fechar sem querer
-        onClick={() => !ampliado && !arrastou.current && aoTocar()}
+        onClick={clicar}
+        // duplo clique lento, mas que o sistema da pessoa reconhece
+        onDoubleClick={() => aoTocarDuasVezes?.()}
       >
         <div ref={arte} className="ampliavel" style={{ "--zoom": zoom }}>
           {children}
