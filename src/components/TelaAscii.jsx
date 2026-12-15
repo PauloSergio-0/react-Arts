@@ -13,6 +13,7 @@ export default function TelaAscii({
   rotulo,
   aberta = true,
   parada = false, // mostra só um quadro, já aberta (miniaturas)
+  congelada = false, // mantém o quadro atual na tela
   caracteres = ".:-=+*#%@",
   duracao = 6, // segundos para abrir
 }) {
@@ -41,6 +42,11 @@ export default function TelaAscii({
       return;
     }
 
+    if (congelada) {
+      pintar();
+      return;
+    }
+
     let id;
     let antes = 0;
     const quadro = (agora) => {
@@ -56,7 +62,7 @@ export default function TelaAscii({
     pintar();
     id = requestAnimationFrame(quadro);
     return () => cancelAnimationFrame(id);
-  }, [desenhar, aberta, parada, caracteres, duracao]);
+  }, [desenhar, aberta, parada, congelada, caracteres, duracao]);
 
   return (
     <div className="tela" role="img" aria-label={rotulo}>

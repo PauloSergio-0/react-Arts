@@ -88,7 +88,29 @@ header p, .quadro p { color: var(--suave); }
 .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .topo h2 { font-size: 20px; }
 /* a arte ocupa o que sobrar da altura, sem perder a proporção */
-.palco { width: min(100%, (100dvh - 170px) / 1.17); margin: auto; cursor: pointer; }
+.palco {
+  flex: none;
+  width: min(100%, (100dvh - 222px) / 1.172);
+  aspect-ratio: 0.8535;
+  margin: auto;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: pan-x pan-y; /* a pinça é nossa, não da página */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.palco.ampliado { overflow: auto; overscroll-behavior: contain; scrollbar-width: none; cursor: grab; }
+.palco.ampliado:active { cursor: grabbing; }
+.palco::-webkit-scrollbar { display: none; }
+.palco:focus-visible { outline-offset: -3px; }
+.lupa { display: flex; justify-content: center; gap: 8px; }
+.zoom { display: flex; }
+.zoom button { border-radius: 0; }
+.zoom button:first-child { border-radius: 6px 0 0 6px; }
+.zoom button:last-child { border-radius: 0 6px 6px 0; }
+.zoom button:nth-child(2) { flex: 1; min-width: 76px; border-inline: 0; padding-inline: 4px; }
+.zoom button:not(:nth-child(2)) { min-width: 48px; font-size: 20px; line-height: 1; }
+button:disabled { color: #6d6669; cursor: default; }
 .controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 button, input {
   font: inherit;
@@ -106,7 +128,8 @@ input { width: 200px; }
 
 @media (max-width: 639px) {
   .seta { width: 44px; height: 44px; }
-  .palco { width: min(100%, (100dvh - 290px) / 1.17); }
+  .palco { width: min(100%, (100dvh - 342px) / 1.172); }
+  .lupa { display: grid; grid-template-columns: 1fr 1fr; }
   .controles { display: grid; grid-template-columns: 1fr 1fr; }
   .principal, input { grid-column: 1 / -1; width: 100%; }
 }

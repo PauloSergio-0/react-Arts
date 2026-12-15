@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import PalcoComZoom from "./PalcoComZoom.jsx";
 
 const ESTILOS = [
   ["Clássico", ".:-=+*#%@"],
@@ -11,6 +12,7 @@ export default function Visualizador({ arte, aoFechar }) {
   const { titulo, moldura, Arte } = arte;
   const janela = useRef(null);
   const [aberta, setAberta] = useState(true);
+  const [congelada, setCongelada] = useState(false); // para ver os símbolos parados
   const [caracteres, setCaracteres] = useState(ESTILOS[0][1]);
 
   // <dialog> cuida do foco, da tecla Esc e de bloquear a página atrás
@@ -23,6 +25,11 @@ export default function Visualizador({ arte, aoFechar }) {
       el.close();
     };
   }, []);
+
+  const alternar = () => {
+    setAberta(!aberta);
+    setCongelada(false);
+  };
 
   return (
     <dialog
@@ -39,11 +46,18 @@ export default function Visualizador({ arte, aoFechar }) {
         <h2>{titulo}</h2>
         <button onClick={aoFechar}>Voltar</button>
       </div>
-      <div className="palco" onClick={() => setAberta(!aberta)}>
-        <Arte aberta={aberta} caracteres={caracteres} />
-      </div>
+      <PalcoComZoom
+        aoTocar={alternar}
+        extras={
+          <button aria-pressed={congelada} onClick={() => setCongelada(!congelada)}>
+            {congelada ? "Descongelar" : "Congelar"}
+          </button>
+        }
+      >
+        <Arte aberta={aberta} congelada={congelada} caracteres={caracteres} />
+      </PalcoComZoom>
       <div className="controles">
-        <button className="principal" onClick={() => setAberta(!aberta)}>
+        <button className="principal" onClick={alternar}>
           {aberta ? "Fechar a flor" : "Abrir a flor"}
         </button>
         {ESTILOS.map(([nome, valor]) => (

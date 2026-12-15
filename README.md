@@ -1,6 +1,6 @@
 # React Arts
 
-Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel infinito; ao clicar em um, a arte abre em tela cheia.
+Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel infinito; ao clicar em um, a arte abre em tela cheia. Lá dá para ampliar até 10 vezes e ver os símbolos de perto (pinça, roda do mouse ou botões) e congelar o movimento.
 
 | Arte | O que é |
 | --- | --- |
