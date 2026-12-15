@@ -9,7 +9,7 @@ export const unitario = (a) => {
 export const vetorial = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
 // Superfície que nasce em O, abre de A (eixo) para R (fora) e tem largura em S
-export function lamina(motor, O, A, R, S, { comp, larg, forma, angulo, relevo, recuo = 0, passos, lados, cor, material }) {
+export function lamina(motor, O, A, R, S, { comp, larg, forma, angulo, relevo, recuo = 0, ponta, passos, lados, cor, material }) {
   let ea = 0;
   let er = 0;
   for (let i = 0; i <= passos; i++) {
@@ -24,7 +24,7 @@ export function lamina(motor, O, A, R, S, { comp, larg, forma, angulo, relevo, r
       const v = (j / lados) * 2 - 1;
       const [alto, incl] = relevo(u, v); // deslocamento e inclinação da normal
       const pa = ea + sa * alto;
-      const pr = er - ca * alto - recuo * Math.pow(Math.abs(v), 1.5) * (1 - u) * (1 - u);
+      const pr = er - ca * alto - recuo * Math.pow(Math.abs(v), 1.5) * (1 - u) * (1 - u) - (ponta ? ponta(v) * Math.pow(u, 6) : 0);
       const n = [0, 1, 2].map((k) => sa * A[k] - ca * R[k] - incl * S[k]);
       const m = Math.hypot(n[0], n[1], n[2]) || 1;
       motor.ponto(

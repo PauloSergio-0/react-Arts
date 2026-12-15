@@ -1,3 +1,4 @@
+import CerejeiraAscii from "./CerejeiraAscii.jsx";
 import FlorAscii from "./FlorAscii.jsx";
 import GirassolAscii from "./GirassolAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
@@ -42,5 +43,12 @@ export const artes = [
     descricao: "Pétalas douradas em volta de um miolo de sementes em espiral.",
     moldura: "#b86e00",
     Arte: GirassolAscii,
+  },
+  {
+    id: "cerejeira",
+    titulo: "Flor de cerejeira",
+    descricao: "Cinco pétalas rosadas de ponta recortada, abertas sobre um galho.",
+    moldura: "#d9487d",
+    Arte: CerejeiraAscii,
   },
 ];
