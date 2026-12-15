@@ -8,6 +8,7 @@ Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel i
 | Rosa | Rosa vermelha em ASCII 3D que desabrocha em espiral |
 | Lírio-aranha-vermelho | *Lycoris radiata* em ASCII 3D, com pétalas crespas e estames longos |
 | Violeta | Uma flor roxa em ASCII 3D, de pétalas raiadas e folhas em forma de coração |
+| Girassol | Girassol em ASCII 3D, com o miolo de sementes em espiral |
 
 ## Como rodar
 

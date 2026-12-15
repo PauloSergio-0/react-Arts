@@ -1,4 +1,5 @@
 import FlorAscii from "./FlorAscii.jsx";
+import GirassolAscii from "./GirassolAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
 import RosaAscii from "./RosaAscii.jsx";
 import VioletaAscii from "./VioletaAscii.jsx";
@@ -34,5 +35,12 @@ export const artes = [
     descricao: "Uma flor roxa de pétalas raiadas e miolo amarelo, com folhas em forma de coração.",
     moldura: "#7a1fff",
     Arte: VioletaAscii,
+  },
+  {
+    id: "girassol",
+    titulo: "Girassol",
+    descricao: "Pétalas douradas em volta de um miolo de sementes em espiral.",
+    moldura: "#b86e00",
+    Arte: GirassolAscii,
   },
 ];
