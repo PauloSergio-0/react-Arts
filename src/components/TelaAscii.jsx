@@ -1,5 +1,8 @@
 import { useEffect, useRef } from "react";
 
+// Miniaturas iguais se repetem no carrossel: cada uma é calculada uma vez só
+const miniaturas = new Map();
+
 // Mostra e anima qualquer arte em ASCII.
 // desenhar(abertura 0..1, tempo em segundos, caracteres) devolve um texto por
 // cor; os textos ficam empilhados e, juntos, formam a imagem.
@@ -23,8 +26,16 @@ export default function TelaAscii({
         if (camadas.current[i]) camadas.current[i].textContent = texto;
       });
 
+    if (parada) {
+      if (!miniaturas.has(desenhar)) miniaturas.set(desenhar, desenhar(1, 0, caracteres));
+      miniaturas.get(desenhar).forEach((texto, i) => {
+        camadas.current[i].textContent = texto;
+      });
+      return;
+    }
+
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (parada || semMovimento) {
+    if (semMovimento) {
       e.abertura = aberta ? 1 : 0;
       pintar();
       return;

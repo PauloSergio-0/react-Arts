@@ -1,6 +1,6 @@
 # React Arts
 
-Catálogo de artes animadas feitas em React. Cada arte aparece em um quadro; ao clicar, ela abre em tela cheia.
+Catálogo de artes animadas feitas em React. Os quadros passam em um carrossel infinito; ao clicar em um, a arte abre em tela cheia.
 
 | Arte | O que é |
 | --- | --- |
@@ -25,6 +25,6 @@ npm run dev
 1. Crie o componente em `src/arts/`. Ele recebe `aberta`, `parada` (miniatura sem movimento) e `caracteres`.
 2. Inclua um item em `src/arts/index.js` com `id`, `titulo`, `descricao`, `moldura` e `Arte`.
 
-O quadro aparece sozinho na galeria, e a arte ganha um link próprio, como `/#rosa`.
+O quadro entra sozinho no carrossel, e a arte ganha um link próprio, como `/#rosa`.
 
 Para uma nova arte em ASCII, escreva uma função `desenhar` e use `src/components/TelaAscii.jsx`, que cuida da animação. O `src/arts/motor3d.js` já traz luz, sombra e profundidade prontas: veja `LirioAranhaAscii.jsx` como exemplo.

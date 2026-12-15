@@ -4,7 +4,7 @@ import RosaAscii from "./RosaAscii.jsx";
 import VioletaAscii from "./VioletaAscii.jsx";
 
 // Catálogo. Para adicionar uma arte: crie o componente nesta pasta
-// e inclua um item aqui. O quadro aparece sozinho na galeria.
+// e inclua um item aqui. O quadro entra sozinho no carrossel.
 //   id: endereço da arte (#flor) | moldura: cor do quadro
 export const artes = [
   {
