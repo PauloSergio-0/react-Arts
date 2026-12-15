@@ -7,6 +7,7 @@ Catálogo de artes animadas feitas em React. Cada arte aparece em um quadro; ao 
 | Flor | Flor cor-de-rosa em ASCII 3D que se abre em camadas |
 | Rosa | Rosa vermelha em ASCII 3D que desabrocha em espiral |
 | Lírio-aranha-vermelho | *Lycoris radiata* em ASCII 3D, com pétalas crespas e estames longos |
+| Violeta | Violeta de vaso em ASCII 3D, com dez flores que abrem do centro para fora |
 
 ## Como rodar
 

@@ -1,6 +1,7 @@
 import FlorAscii from "./FlorAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
 import RosaAscii from "./RosaAscii.jsx";
+import VioletaAscii from "./VioletaAscii.jsx";
 
 // Catálogo. Para adicionar uma arte: crie o componente nesta pasta
 // e inclua um item aqui. O quadro aparece sozinho na galeria.
@@ -26,5 +27,12 @@ export const artes = [
     descricao: "Seis flores num caule sem folhas, com pétalas crespas e estames longos.",
     moldura: "#e8431f",
     Arte: LirioAranhaAscii,
+  },
+  {
+    id: "violeta",
+    titulo: "Violeta",
+    descricao: "Um vasinho de barro com folhas aveludadas e dez flores roxas de miolo amarelo.",
+    moldura: "#7a1fff",
+    Arte: VioletaAscii,
   },
 ];
