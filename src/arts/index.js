@@ -1,4 +1,5 @@
 import CerejeiraAscii from "./CerejeiraAscii.jsx";
+import DaliaAscii from "./DaliaAscii.jsx";
 import GirassolAscii from "./GirassolAscii.jsx";
 import LirioAranhaAscii from "./LirioAranhaAscii.jsx";
 import LotusAscii from "./LotusAscii.jsx";
@@ -50,5 +51,12 @@ export const artes = [
     descricao: "Pétalas rosadas em taça que se abrem sobre a água, entre folhas redondas.",
     moldura: "#0e857d",
     Arte: LotusAscii,
+  },
+  {
+    id: "dalia",
+    titulo: "Dália",
+    descricao: "Um pompom laranja de pétalas enroladas, em anéis do centro à borda.",
+    moldura: "#d14a0a",
+    Arte: DaliaAscii,
   },
 ];
